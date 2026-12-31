@@ -1,26 +1,26 @@
 #include "errors.h"
 
 #if LANGUAGE == LANGUAGE_PT
-const char musage[] ="Modo de uso:\n\t%s $cpf\n\t%s $cpf -v\n\t%s $cpf -q\n";
-const char mval[] = "%s é um CPF válido.\n";
-const char mnval[] = "%s não é um CPF válido, com código de validação %d.\n";
-const char mts[] = "\tmuito curto (%d) - tem comprimento %d, era esperado %d\n";
-const char mtl[] = "\tmuito longo (%d) - tem comprimento %d, era esperado %d\n";
-const char mhnnc[] = "\ttem caracteres não numéricos (%d) - '%c' na posição %d\n";
-const char mud[] = "\tcaracter %d inesperado (%d) - é '%c' esperava-se '%d'\n";
-const char mbl[] ="\testá na lista negra (%d)\n";
-const char wsmv[] ="\tvalidação dos digitos redundantes foi cancelada por %d\n";
+const char musage[] = "uso: %s cpf [-q | -v]\n";
+const char mval[]   = "%s: CPF válido\n";
+const char mnval[]  = "%s: CPF inválido (código %d)\n";
+const char mts[]    = "\t[%d] muito curto: comprimento %d, esperado %d\n";
+const char mtl[]    = "\t[%d] muito longo: comprimento %d, esperado %d\n";
+const char mhnnc[]  = "\t[%d] caractere não numérico '%c' na posição %d\n";
+const char mud[]    = "\t[%d] dígito incorreto na posição %d: '%c', esperado '%d'\n";
+const char mbl[]    = "\t[%d] CPF na lista de bloqueio\n";
+const char wsmv[]   = "\t[%d] dígitos verificadores não conferidos\n";
 #endif
 
 #if LANGUAGE == LANGUAGE_EN
-const char musage[] = "Usage:\n\t%s $cpf\n\t%s $cpf -v\n\t%s $cpf -q\n";
-const char mval[] = "%s is a valid CPF.\n";
-const char mnval[] = "%s is not a valid CPF, with validation code %d.\n";
-const char mts[] = "\ttoo short (%d) - has length %d, expected %d\n";
-const char mtl[] = "\ttoo long (%d) - has length %d, expected %d\n";
-const char mhnnc[] = "\thas non-numeric chars (%d) - '%c' at position %d\n";
-const char mud[] = "\tunexpected %dth char (%d) - it is '%c', '%d' was expected\n";
-const char mbl[] = "\tis blacklisted (%d)\n";
-const char wsmv[] = "\tredundant digit validation was skipped due to %d\n";
+const char musage[] = "usage: %s cpf [-q | -v]\n";
+const char mval[]   = "%s: valid CPF\n";
+const char mnval[]  = "%s: invalid CPF (code %d)\n";
+const char mts[]    = "\t[%d] too short: length %d, expected %d\n";
+const char mtl[]    = "\t[%d] too long: length %d, expected %d\n";
+const char mhnnc[]  = "\t[%d] non-numeric character '%c' at position %d\n";
+const char mud[]    = "\t[%d] wrong digit at position %d: '%c', expected '%d'\n";
+const char mbl[]    = "\t[%d] CPF is blocklisted\n";
+const char wsmv[]   = "\t[%d] check digits not verified\n";
 #endif
 

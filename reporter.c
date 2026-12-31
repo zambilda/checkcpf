@@ -52,10 +52,10 @@ void report_verbose(const char *cpfstr, struct cpf_info *info)
 		printf(wsmv, EHNNC);
 
 	if (info->vcode % EU10 == 0)
-		printf(mud, 10, EU10, cpfstr[9], info->ed10);
+		printf(mud, EU10, 10, cpfstr[9], info->ed10);
 	
 	if (info->vcode % EU11 == 0)
-		printf(mud, 11, EU11, cpfstr[10], info->ed10);
+		printf(mud, EU11, 11, cpfstr[10], info->ed10);
 
 	if (info->vcode % EBL == 0)
 		printf(mbl, EBL);
@@ -81,10 +81,10 @@ void report_unset(const char *cpfstr, struct cpf_info *info)
 		printf(mhnnc, EHNNC, cpfstr[info->fstnnc], info->fstnnc + 1);
 
 	if (info->vcode % EU10 == 0)
-		printf(mud, 10, EU10, cpfstr[9], info->ed10);
+		printf(mud, EU10, 10, cpfstr[9], info->ed10);
 	
 	if (info->vcode % EU11 == 0)
-		printf(mud, 11, EU11, cpfstr[10], info->ed11);
+		printf(mud, EU11, 11, cpfstr[10], info->ed11);
 
 	if (info->vcode % EBL == 0)
 		printf(mbl, EBL);
