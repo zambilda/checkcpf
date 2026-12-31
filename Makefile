@@ -1,7 +1,7 @@
 .PHONY: build test clean
 
 build:
-	cc main.c validator.c reporter.c errors.c -o cpfcheck
+	cc main.c validator.c reporter.c errors.c -o checkcpf
 
 test:
 	sh tests/run.sh
