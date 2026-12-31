@@ -2,7 +2,6 @@
 #define REPORTER_H
 
 	#include "validator.h"
-	#include "reporter.h"
 
 	#define VQUIET 1
 	#define VUNSET 2

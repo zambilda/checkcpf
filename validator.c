@@ -32,9 +32,14 @@ static void setevd(char *cpfstr, struct cpf_info *info)
 	info->ed11 %= 10;
 }
 
+int has_expected_digits(const struct cpf_info *info)
+{
+	return (info->fstnnc == -1 && info->len >= 9) || info->fstnnc > 8;
+}
+
 void valcpf(char *cpfstr, struct cpf_info *info)
 {	
-	int i;
+	size_t i;
 	
 	info->vcode = 1;
 
@@ -73,10 +78,10 @@ void valcpf(char *cpfstr, struct cpf_info *info)
 	 * length for that
 	 *
 	 * the user of these funciton can know that mathematical validation
-	 * was spected by checking the if condition as none of these variables
-	 * we be further changed
+	 * was expected by calling has_expected_digits, as none of the
+	 * variables it depends on will be further changed
  	 */
-	if (info->fstnnc == -1 && info->len >= 9 || info->fstnnc > 8) {
+	if (has_expected_digits(info)) {
 		setevd(cpfstr, info);
 		if (info->len >= 10 && cpfstr[9] - '0' != info->ed10)
 			info->vcode *= EU10;
@@ -88,10 +93,10 @@ void valcpf(char *cpfstr, struct cpf_info *info)
 	if (strcmp(cpfstr, "01234567890") == 0)
 		info->vcode *= EBL;
 
-	/* blacklists CPFs in the form XXXXXXXXXXX */
+	/* blacklists CPFs in the form XXXXXXXXXXX where X is a digit */
 	for (i = 0; i < info->len && cpfstr[i] == cpfstr[0]; ++i)
 		;
-	if (i == 11)
+	if (i == CPFLEN && info->fstnnc == -1)
 		info->vcode *= EBL;
 }
 

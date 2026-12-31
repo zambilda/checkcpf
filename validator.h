@@ -1,6 +1,8 @@
 #ifndef VALIDATOR_H
 #define VALIDATOR_H
 
+#include <stddef.h>
+
 #define CPFLEN 11	/* the length of a CPF number ss 11 */
 #define ETS 2		/* validation error: too short */
 #define ETL 3		/* validation error: too long */
@@ -13,13 +15,16 @@
 struct cpf_info
 {
 	short vcode;	/* validation code, see README */
-	short len;	/* the length of the string */
+	size_t len;	/* the length of the string */
 	short fstnnc;	/* first invalid char's idnex if any, ohterwise -1 */
 	short ed10;	/* expected value of the 10th digit */
 	short ed11;	/* expected value of the 11th digit */
 };
 
 void valcpf(char *, struct cpf_info *);
+
+/* tells whether valcpf could calculate ed10 and ed11 */
+int has_expected_digits(const struct cpf_info *);
 
 #endif
 
