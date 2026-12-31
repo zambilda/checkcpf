@@ -17,11 +17,8 @@ static void setevd(char *cpfstr, struct cpf_info *info)
 {
 	int i;
 
-	i = 0;
-	info->ed10 = 0;
-	info->ed11 = 0;
-
-	for (; i < 8; ++i) {
+	info->ed10 = info->ed11 = 0;
+	for (i = 0; i < 8; ++i) {
 		info->ed10 += (i + 1) * (cpfstr[i] - '0');
 		info->ed11 += (i + 1) * (cpfstr[i + 1] - '0');
 	}
