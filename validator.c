@@ -9,7 +9,7 @@
  * 	- the cpfstr has sufficient length (at least 9) - it won't be checked
  * 	- the first 9 cpfstr's chars are digits - undefined behaviour otherwise
  * information about how 10th & 11th CPF's digit validation can be found int 
- * the README of this program or the following wikipedia page: 
+ * the README.md of this program or the following wikipedia page: 
  *
  *	https://pt.wikipedia.org/wiki/Cadastro_de_Pessoas_F%C3%ADsicas
  */

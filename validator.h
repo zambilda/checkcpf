@@ -14,7 +14,7 @@
 
 struct cpf_info
 {
-	short vcode;	/* validation code, see README */
+	short vcode;	/* validation code, see README.md */
 	size_t len;	/* the length of the string */
 	short fstnnc;	/* first invalid char's idnex if any, ohterwise -1 */
 	short ed10;	/* expected value of the 10th digit */
