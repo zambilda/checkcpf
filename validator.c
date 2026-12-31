@@ -15,19 +15,26 @@
  *
  *	https://pt.wikipedia.org/wiki/Cadastro_de_Pessoas_F%C3%ADsicas
  */
-int setevd(char *cpfstr, struct cpf_info *info)
+static void setevd(char *cpfstr, struct cpf_info *info)
 {
-	int aux, i;
+	int i;
 
-	for (i = aux = 0; i < 9; ++i)
-		aux += (cpfstr[i] - '0') * (10 - i);
-	info->ed10 = (11 - aux % 11) % 10;
+	i = 0;
+	info->ed10 = 0;
+	info->ed11 = 0;
 
-	for (i = aux = 0; i < 9; ++i)
-		aux += (cpfstr[i] - '0') * (11 - i);
-	aux += info->ed10 * (11 - 9);
+	for (; i < 8; ++i) {
+		info->ed10 += (i + 1) * (cpfstr[i] - '0');
+		info->ed11 += (i + 1) * (cpfstr[i + 1] - '0');
+	}
 
-	info->ed11 = (11 - aux % 11) % 10;
+	info->ed10 += 9 * (cpfstr[i] - '0');
+	info->ed10 %= 11;
+	info->ed10 %= 10;
+
+	info->ed11 += 9 * info->ed10;
+	info->ed11 %= 11;
+	info->ed11 %= 10;
 }
 
 void valcpf(char *cpfstr, struct cpf_info *info)

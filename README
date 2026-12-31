@@ -59,8 +59,8 @@ Information about the 10th & 11th digit validation:
 	A valid CPF is a string of 11 digits, says: d1, d2, d3,..., d11, both
 	d10 and d11 are redundant and can be calculated using the first 9 by
 
-		d10 = (11 - (10 * d1 + 9 * d2 + ... + 2 * d9) % 11) % 10 and
-		d11 = (11 - (11 * d1 + 10 * d2 + ... + 2 * d10) % 11) % 10.
+		d10 = ((d1 + 2 * d2 + ... + 9 * d9) % 11) % 10;
+		d11 = ((d2 + 2 * d3 + ... + 9 * d10) % 11) % 10;
 
 	If the given input has sufficient length, the program will calculate 
 	the expected 10th digit ed10 and expected ed11 for given 
