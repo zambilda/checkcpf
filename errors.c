@@ -16,10 +16,10 @@ const char wsmv[] ="\tvalidação dos digitos redundantes foi cancelada por %d\n
 const char musage[] = "Usage:\n\t%s $cpf\n\t%s $cpf -v\n\t%s $cpf -q\n";
 const char mval[] = "%s is a valid CPF.\n";
 const char mnval[] = "%s is not a valid CPF, with validation code %d.\n";
-const char mts[] = "\ttoo short (%d) - has length %d, was expected %d\n";
-const char mtl[] = "\ttoo long (%d) - has length %d, was expected %d\n";
+const char mts[] = "\ttoo short (%d) - has length %d, expected %d\n";
+const char mtl[] = "\ttoo long (%d) - has length %d, expected %d\n";
 const char mhnnc[] = "\thas non-numeric chars (%d) - '%c' at position %d\n";
-const char mud[] = "\tunexpected %dth char (%d) - it is '%c', expecting '%d'\n";
+const char mud[] = "\tunexpected %dth char (%d) - it is '%c', '%d' was expected\n";
 const char mbl[] = "\tis blacklisted (%d)\n";
 const char wsmv[] = "\tredundant digit validation was skipped due to %d\n";
 #endif

@@ -3,13 +3,11 @@
 #include "validator.h"
 
 /*
- * setevd: calculated the expected values for the 10th & 11th digits and asign
- * info->ed10 & info->ed11
+ * setevd: sets the expected values for the 10th & 11th digits on info.
  *
  * it is expected that
  * 	- the cpfstr has sufficient length (at least 9) - it won't be checked
  * 	- the first 9 cpfstr's chars are digits - undefined behaviour otherwise
- * 
  * information about how 10th & 11th CPF's digit validation can be found int 
  * the README of this program or the following wikipedia page: 
  *
