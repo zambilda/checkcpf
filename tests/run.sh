@@ -1,6 +1,6 @@
 #!/bin/sh
 #
-# Black-box tests: builds cpfcheck in a temporary directory and checks its
+# Black-box tests: builds checkcpf in a temporary directory and checks its
 # output and exit status. Works with any LANGUAGE set in config.h.
 #
 # usage: make test
@@ -9,7 +9,7 @@ cd "$(dirname "$0")/.." || exit 1
 
 tmp=$(mktemp -d) || exit 1
 trap 'rm -rf "$tmp"' EXIT
-bin=$tmp/cpfcheck
+bin=$tmp/checkcpf
 
 ${CC:-cc} main.c validator.c reporter.c errors.c -o "$bin" || exit 1
 
@@ -29,7 +29,7 @@ check()
 	fi
 }
 
-# has_code CODE CPF: the validation code of CPF is CODE (see README)
+# has_code CODE CPF: the validation code of CPF is CODE (see README.md)
 has_code()
 {
 	out=$("$bin" "$2" -q)
@@ -43,7 +43,7 @@ has_code()
 	fi
 }
 
-# prints TEXT ARGS...: the output of cpfcheck ARGS contains TEXT
+# prints TEXT ARGS...: the output of checkcpf ARGS contains TEXT
 prints()
 {
 	text=$1
@@ -54,7 +54,7 @@ prints()
 	esac
 }
 
-# exits STATUS ARGS...: cpfcheck ARGS exits with STATUS
+# exits STATUS ARGS...: checkcpf ARGS exits with STATUS
 exits()
 {
 	want=$1
@@ -63,7 +63,7 @@ exits()
 	[ $? -eq "$want" ]
 }
 
-# fails ARGS...: cpfcheck ARGS exits with a non-zero status
+# fails ARGS...: checkcpf ARGS exits with a non-zero status
 fails()
 {
 	! "$bin" "$@" >/dev/null 2>&1

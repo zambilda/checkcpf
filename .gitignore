@@ -1,1 +1,17 @@
-cpfcheck
+# program built by make
+/checkcpf
+
+# other compiler output
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.out
+*.exe
+*.dSYM/
+
+# editors and systems
+*.swp
+*~
+.DS_Store

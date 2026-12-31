@@ -7,4 +7,4 @@ test:
 	sh tests/run.sh
 
 clean:
-	rm cpfcheck -f
+	rm -f checkcpf
