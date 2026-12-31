@@ -8,6 +8,7 @@
 int main(int argc, char **argv)
 {
 	int i;
+	int status = 0;
 	struct cpf_info info;
 
 	/* prints usage if there is no cpf to be checked */
@@ -28,9 +29,11 @@ int main(int argc, char **argv)
 		if (argv[i][0] != '-') {
 			valcpf(argv[i], &info);
 			report(argv[i], &info);
+			if (info.vcode != 1)
+				status = 1;
 		}
 
 
-	return 0;
+	return status;
 }
 

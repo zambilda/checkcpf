@@ -1,11 +1,15 @@
-To compile on Unix based systems, use cc main.c.
+To compile on Unix based systems, use make.
 
 Usage example:
 
-	./checkcpf 12345678902
-	./checkcpf 10539423423 -q		for verbosity level quiet
-	./checkcpf 10539423423 -v		for verbosity level verbose
-	./checkcpf 10539423423 ... 12312312312 	to validate many CPFs at once
+	./cpfcheck 12345678902
+	./cpfcheck 10539423423 -q		for verbosity level quiet
+	./cpfcheck 10539423423 -v		for verbosity level verbose
+	./cpfcheck 10539423423 ... 12312312312 	to validate many CPFs at once
+
+The exit status is 0 if all the CPFs are valid and 1 otherwise.
+
+Use make test to run the tests.
 
 
 The language that validation errors and usage errors are reported can be
@@ -29,7 +33,7 @@ witch factor having the following meaning:
 
 for instance:
 
-	33 means that the input is too long and has an unexpected 10th digit;
+	33 means that the input is too long and has an unexpected 11th digit;
 	77 means that the input has unexpected 10th and 11th digits;
 	15 means that the input has non-numerical chars and is too long;
 	etc.
@@ -46,10 +50,10 @@ for instance:
 	the validaor in the condition that the cpf first nine digits are
 	valid. You can know if they were set by examining the value of
 
-		info->fstnnc == -1 && info->len >= 9 || info->fstnnc > 8
+		has_expected_digits(info)
 	
-	meaning that (there are no non-numeric chars and the length of the
-	input is greater than 9) or the index of the first non numeric char
+	which is true when (there are no non-numeric chars and the length of
+	the input is at least 9) or the index of the first non numeric char
 	is greater than 8
 	
 

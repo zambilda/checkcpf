@@ -15,7 +15,6 @@ ${CC:-cc} main.c validator.c reporter.c errors.c -o "$bin" || exit 1
 
 passed=0
 failed=0
-known=0
 
 # check DESCRIPTION COMMAND...: COMMAND must succeed
 check()
@@ -27,21 +26,6 @@ check()
 	else
 		failed=$((failed + 1))
 		echo "FAIL: $desc"
-	fi
-}
-
-# known_bug DESCRIPTION COMMAND...: COMMAND should succeed, but does not yet.
-# Once the bug is fixed this fails, as a reminder to turn it into a check.
-known_bug()
-{
-	desc=$1
-	shift
-	if "$@"; then
-		failed=$((failed + 1))
-		echo "FIXED: $desc (replace known_bug with check)"
-	else
-		known=$((known + 1))
-		echo "known bug: $desc"
 	fi
 }
 
@@ -127,17 +111,17 @@ check "many CPFs: reports the last"      prints 52998224715 52998224720 52998224
 check "exit status for a valid CPF"      exits 0 52998224725
 check "exit status without arguments"    fails
 
-# known bugs
-known_bug "verbose mode shows the wrong expected 11th digit" \
+# regressions
+check "verbose mode shows the same expected digits" \
 	same_digits 52998224720
-known_bug "huge input overflows the length and is accepted" \
+check "huge input is too long" \
 	has_code 3 "52998224725$(printf '%065536d' 0)"
-known_bug "exit status is 0 for an invalid CPF" \
+check "exit status for an invalid CPF" \
 	fails 52998224720
-known_bug "exit status is 0 when only one of many CPFs is invalid" \
+check "exit status when only one of many CPFs is invalid" \
 	fails 52998224720 52998224725
-known_bug "repeated letter is reported as blacklisted" \
+check "repeated letter is not blacklisted" \
 	has_code 5 aaaaaaaaaaa
 
-echo "$passed passed, $failed failed, $known known bugs"
+echo "$passed passed, $failed failed"
 [ "$failed" -eq 0 ]
