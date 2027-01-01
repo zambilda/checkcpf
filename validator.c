@@ -5,6 +5,11 @@
 /*
  * setevd: sets the expected values for the 10th & 11th digits on info.
  *
+ * the two check digits are independent validators: the 10th digit checks the
+ * digits 1 to 9 and the 11th checks the digits 2 to 10 as they were given,
+ * even if the 10th is wrong. If the 10th digit is missing or not numeric
+ * there is nothing to calculate the 11th from and ed11 is set to -1.
+ *
  * it is expected that
  * 	- the cpfstr has sufficient length (at least 9) - it won't be checked
  * 	- the first 9 cpfstr's chars are digits - undefined behaviour otherwise
@@ -27,7 +32,12 @@ static void setevd(char *cpfstr, struct cpf_info *info)
 	info->ed10 %= 11;
 	info->ed10 %= 10;
 
-	info->ed11 += 9 * info->ed10;
+	if (cpfstr[9] < '0' || cpfstr[9] > '9') {
+		info->ed11 = -1;
+		return;
+	}
+
+	info->ed11 += 9 * (cpfstr[9] - '0');
 	info->ed11 %= 11;
 	info->ed11 %= 10;
 }
@@ -85,7 +95,8 @@ void valcpf(char *cpfstr, struct cpf_info *info)
 		setevd(cpfstr, info);
 		if (info->len >= 10 && cpfstr[9] - '0' != info->ed10)
 			info->vcode *= EU10;
-		if (info->len >= 11 && cpfstr[10] - '0' != info->ed11)
+		if (info->len >= 11 && info->ed11 != -1 &&
+		    cpfstr[10] - '0' != info->ed11)
 			info->vcode *= EU11;
 	}
 

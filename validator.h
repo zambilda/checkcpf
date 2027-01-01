@@ -18,12 +18,12 @@ struct cpf_info
 	size_t len;	/* the length of the string */
 	short fstnnc;	/* first invalid char's idnex if any, ohterwise -1 */
 	short ed10;	/* expected value of the 10th digit */
-	short ed11;	/* expected value of the 11th digit */
+	short ed11;	/* same for the 11th, -1 if the 10th is not a digit */
 };
 
 void valcpf(char *, struct cpf_info *);
 
-/* tells whether valcpf could calculate ed10 and ed11 */
+/* tells whether valcpf could calculate ed10 (for ed11, see above) */
 int has_expected_digits(const struct cpf_info *);
 
 #endif

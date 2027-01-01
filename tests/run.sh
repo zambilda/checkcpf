@@ -86,7 +86,7 @@ check "too short, right 10th digit"      has_code 2 5299822472
 check "empty string"                     has_code 2 ""
 check "too long"                         has_code 3 529982247250
 check "non-numeric char"                 has_code 5 5299a224725
-check "wrong 10th digit"                 has_code 7 52998224715
+check "wrong 10th digit only"            has_code 7 52998224717
 check "wrong 11th digit"                 has_code 11 52998224720
 check "blacklisted sequence"             has_code 13 01234567890
 for d in 0 1 2 3 4 5 6 7 8 9; do
@@ -99,10 +99,14 @@ check "too long and non-numeric"         has_code 15 529.982.247-25
 check "too long, wrong 11th digit"       has_code 33 529982247200
 check "non-numeric 11th digit"           has_code 55 5299822472x
 check "wrong 10th and 11th digits"       has_code 77 52998224710
+check "11th digit uses the given 10th"   has_code 77 52998224715
+check "1st digit is not in the 11th"     has_code 7 62998224725
+check "non-numeric 10th digit"           has_code 35 529982247x5
 
 # output
 check "expected 10th digit"              prints "'2'" 52998224715
 check "expected 11th digit"              prints "'5'" 52998224720
+check "expected 11th digit, given 10th"  prints "'7'" 52998224715
 check "expected 10th digit, verbose"     prints "'2'" 52998224715 -v
 check "many CPFs: reports the first"     prints 52998224720 52998224720 52998224715
 check "many CPFs: reports the last"      prints 52998224715 52998224720 52998224715

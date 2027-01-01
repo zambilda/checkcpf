@@ -99,8 +99,13 @@ d10 = ((1*d1 + 2*d2 + ... + 9*d9)  % 11) % 10
 d11 = ((1*d2 + 2*d3 + ... + 9*d10) % 11) % 10
 ```
 
-If the first nine characters are digits, the program calculates the expected
-d10 and d11 and compares them with the ones given.
+The two are independent checks: d10 covers the digits 1 to 9, and d11 covers
+the digits 2 to 10. The program checks each one against the digits as they were
+given and does not try to correct anything. So if d10 is wrong, d11 is still
+checked using that wrong d10, and will usually be reported too.
+
+d10 is only checked if the first nine characters are digits, and d11 only if
+the first ten are.
 
 ## Using the validator in your code
 
@@ -123,7 +128,8 @@ int main(void)
 ```
 
 The fields `ed10` and `ed11` hold the expected check digits. They are only set
-when `has_expected_digits(&info)` is true.
+when `has_expected_digits(&info)` is true, and `ed11` is -1 if the 10th
+character is missing or is not a digit.
 
 ## License
 
