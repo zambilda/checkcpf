@@ -15,21 +15,14 @@
  */
 static void setevd(char *cpfstr, struct cpf_info *info)
 {
-	int i;
-
 	info->ed10 = info->ed11 = 0;
-	for (i = 0; i < 8; ++i) {
+	for (int i = 0; i < 9; ++i) {
 		info->ed10 += (i + 1) * (cpfstr[i] - '0');
 		info->ed11 += (i + 1) * (cpfstr[i + 1] - '0');
 	}
 
-	info->ed10 += 9 * (cpfstr[i] - '0');
-	info->ed10 %= 11;
-	info->ed10 %= 10;
-
-	info->ed11 += 9 * info->ed10;
-	info->ed11 %= 11;
-	info->ed11 %= 10;
+	info->ed10 = (info->ed10 % 11) % 10;
+	info->ed11 = (info->ed11 % 11) % 10;
 }
 
 int has_expected_digits(const struct cpf_info *info)
