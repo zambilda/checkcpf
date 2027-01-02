@@ -51,40 +51,39 @@ static void set_expected_digits(char *cpfstr, struct cpf_info *info)
 	info->expected_d11 = (info->expected_d11 % 11) % 10;
 }
 
+int calculate_code_from_info(char *cpfstr, struct cpf_info *info)
+{
+	
+	return	(info->len < CPF_LEN ? ERR_TOO_SHORT : 1) *
+		(info->len > CPF_LEN ? ERR_TOO_LONG  : 1) *
+		(info->first_non_numeric != -1 ? ERR_NON_NUMERIC : 1) *
+		(is_well_formed(info) && cpfstr[9] - '0' != info->expected_d10 ? ERR_WRONG_D10 : 1) *
+		(is_well_formed(info) && cpfstr[10] - '0' != info->expected_d11 ? ERR_WRONG_D11 : 1) *
+		(is_blacklisted(cpfstr) ? ERR_BLACKLISTED : 1);
+}
+
+size_t find_first_non_numeric(char *cpfstr, size_t len)
+{
+	for (size_t i = 0; i < len; ++i)
+		if (cpfstr[i] < '0' || cpfstr[i] > '9')
+			return i;
+
+	return -1;
+}
+
+int min(int a, int b)
+{
+	return a < b ? a : b;
+}
 
 void validate_cpf(char *cpfstr, struct cpf_info *info)
 {	
-	size_t i;
-	
-	info->code = 1;
-
-	/* checks the size */
 	info->len = strlen(cpfstr);
-	if (info->len < CPF_LEN)
-		info->code *= ERR_TOO_SHORT;
-	if (info->len > CPF_LEN)
-		info->code *= ERR_TOO_LONG;
-		
+	info->first_non_numeric = find_first_non_numeric(cpfstr, min(info->len, CPF_LEN));
 
-	/* checks for non-numeric characters */
-	info->first_non_numeric = -1;
-	for (i = 0; i < info->len && i < CPF_LEN; ++i)
-		if (cpfstr[i] < '0' || cpfstr[i] > '9') {
-			info->code *= ERR_NON_NUMERIC;	 
-			info->first_non_numeric = i;
-			break;
-		}
+	if (is_well_formed(info))
+		set_expected_digits(cpfstr, info);
 
-	/* the remaining checks only make sense for well formed strings */
-	if (!is_well_formed(info))
-		return;
-
-	set_expected_digits(cpfstr, info);
-	if (cpfstr[9] - '0' != info->expected_d10)
-		info->code *= ERR_WRONG_D10;
-	if (cpfstr[10] - '0' != info->expected_d11)
-		info->code *= ERR_WRONG_D11;
-
-	if (is_blacklisted(cpfstr))
-		info->code *= ERR_BLACKLISTED;
+	info->code =  calculate_code_from_info(cpfstr, info);
 }
+
