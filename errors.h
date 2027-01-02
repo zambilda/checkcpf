@@ -11,7 +11,6 @@
 	extern const char mhnnc[];	/* message: has non-numeric chars */
 	extern const char mud[];	/* message: unexpected digit */
 	extern const char mbl[];	/* message: blacklisted */
-	extern const char wsmv[];	/* warning: skipped math validation */
 
 #endif
 

@@ -33,7 +33,7 @@ make
 ## Usage
 
 ```
-./checkcpf CPF... [-q | -v]
+./checkcpf CPF... [-q]
 ```
 
 Pass one or more CPFs, digits only: `52998224725`, not `529.982.247-25`.
@@ -72,14 +72,13 @@ number for each problem found:
 |      2 | too short                                  |
 |      3 | too long                                   |
 |      5 | has a non-numeric character <sup>1</sup>   |
-|      7 | wrong 10th digit                           |
-|     11 | wrong 11th digit                           |
-|     13 | blacklisted <sup>2</sup>                   |
+|      7 | wrong 10th digit <sup>3</sup>              |
+|     11 | wrong 11th digit <sup>3</sup>              |
+|     13 | blacklisted <sup>2, 3</sup>                |
 
 For example:
 
 - 15 = 3 × 5: too long and has a non-numeric character
-- 33 = 3 × 11: too long and has a wrong 11th digit
 - 77 = 7 × 11: both check digits are wrong
 
 <sup>1</sup> Only the first 11 characters are checked.
@@ -88,8 +87,8 @@ For example:
 01234567890. Their check digits are right, but they are not considered valid
 CPFs.
 
-<sup>3</sup> Check digits will only be calculated and checked when the source
-string is well formed (ie. a zero terminated string of 11 digits). 
+<sup>3</sup> Only checked when the input is well formed, that is, a string of
+exactly 11 digits.
 
 ## How the check digits work
 
@@ -101,8 +100,9 @@ d10 = ((1*d1 + 2*d2 + ... + 9*d9)  % 11) % 10
 d11 = ((1*d2 + 2*d3 + ... + 9*d10) % 11) % 10
 ```
 
-If the first nine characters are digits, the program calculates the expected
-d10 and d11 and compares them with the ones given.
+The two are independent checks: d10 covers the digits 1 to 9, and d11 covers
+the digits 2 to 10 as they were given. So if d10 is wrong, d11 will usually be
+reported too.
 
 ## Using the validator in your code
 
@@ -125,7 +125,7 @@ int main(void)
 ```
 
 The fields `ed10` and `ed11` hold the expected check digits. They are only set
-when `has_expected_digits(&info)` is true.
+when the input is well formed: `info.len == CPFLEN && info.fstnnc == -1`.
 
 ## License
 

@@ -1,17 +1,17 @@
 #include <string.h>
 #include "validator.h"
 
-int is_well_formed(const struct cpf_info *info)
+static int is_well_formed(const struct cpf_info *info)
 {
-	return info->len == 11 && info->fstnnc == -1;
+	return info->len == CPFLEN && info->fstnnc == -1;
 }
 
 /*
  * setevd: sets the expected values for the 10th & 11th digits on info.
  *
  * it is expected that
- * 	- the cpfstr has sufficient length (at least 9) - it won't be checked
- * 	- the first 9 cpfstr's chars are digits - undefined behaviour otherwise
+ * 	- the cpfstr has sufficient length (at least 10) - it won't be checked
+ * 	- the first 10 cpfstr's chars are digits - undefined behaviour otherwise
  */
 static void setevd(char *cpfstr, struct cpf_info *info)
 {
@@ -49,24 +49,23 @@ void valcpf(char *cpfstr, struct cpf_info *info)
 			break;
 		}
 
-	/* mathematical validation for well formed strings */
-	if (is_well_formed(info)) {
-		setevd(cpfstr, info);
-		if (info->len >= 10 && cpfstr[9] - '0' != info->ed10)
-			info->vcode *= EU10;
-		if (info->len >= 11 && cpfstr[10] - '0' != info->ed11)
-			info->vcode *= EU11;
-	}
+	/* the remaining checks only make sense for well formed strings */
+	if (!is_well_formed(info))
+		return;
+
+	setevd(cpfstr, info);
+	if (cpfstr[9] - '0' != info->ed10)
+		info->vcode *= EU10;
+	if (cpfstr[10] - '0' != info->ed11)
+		info->vcode *= EU11;
 
 	/* blacklists 01234567890 */
 	if (strcmp(cpfstr, "01234567890") == 0)
 		info->vcode *= EBL;
 
-	/* blacklists CPFs in the form XXXXXXXXXXX where X is a digit */
-	for (i = 0; i < info->len && cpfstr[i] == cpfstr[0]; ++i)
+	/* blacklists CPFs in the form XXXXXXXXXXX */
+	for (i = 0; i < CPFLEN && cpfstr[i] == cpfstr[0]; ++i)
 		;
-
-	if (i == CPFLEN && info->fstnnc == -1)
+	if (i == CPFLEN)
 		info->vcode *= EBL;
 }
-
