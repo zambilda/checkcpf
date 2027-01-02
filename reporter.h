@@ -4,9 +4,9 @@
 	#include "validator.h"
 
 	#define VQUIET 1
-	#define VUNSET 2
+	#define VNORMAL 2
 
-	void report(const char *strcpf, struct cpf_info *info);
+	void report(const char *cpfstr, struct cpf_info *info);
 	void set_verbosity(int mode);
 
 #endif
