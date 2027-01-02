@@ -9,22 +9,26 @@ static void report_fail(size_t index,
 			const struct cpf_info *got)
 {
 	fprintf(stderr,
-		"FAIL [%zu] \"%s\": expected (vcode=%d, len=%zu, fstnnc=%d, ed10=%d, ed11=%d), "
-		"got (vcode=%d, len=%zu, fstnnc=%d, ed10=%d, ed11=%d)\n",
+		"FAIL [%zu] \"%s\": "
+		"expected (code=%d, len=%zu, first_non_numeric=%d, "
+		"expected_d10=%d, expected_d11=%d), "
+		"got (code=%d, len=%zu, first_non_numeric=%d, "
+		"expected_d10=%d, expected_d11=%d)\n",
 		index, cpf,
-		expected->vcode, expected->len, expected->fstnnc,
-		expected->ed10, expected->ed11,
-		got->vcode, got->len, got->fstnnc, got->ed10, got->ed11);
+		expected->code, expected->len, expected->first_non_numeric,
+		expected->expected_d10, expected->expected_d11,
+		got->code, got->len, got->first_non_numeric,
+		got->expected_d10, got->expected_d11);
 }
 
 static int cpf_info_equals(const struct cpf_info *got, 
 			   const struct cpf_info *expected)
 {
-	return	got->vcode  == expected->vcode &&
-		got->len    == expected->len &&
-		got->fstnnc == expected->fstnnc &&
-		got->ed10   == expected->ed10 &&
-		got->ed11   == expected->ed11;
+	return	got->code              == expected->code &&
+		got->len               == expected->len &&
+		got->first_non_numeric == expected->first_non_numeric &&
+		got->expected_d10      == expected->expected_d10 &&
+		got->expected_d11      == expected->expected_d11;
 }
 
 int main(int argc, char **argv)
@@ -53,32 +57,32 @@ int main(int argc, char **argv)
 		NULL
 	};
 
-	const struct cpf_info expecteds[] = {
-		{ .vcode = 1,       .len = 11, .fstnnc = -1, .ed10 = 2, .ed11 = 5 },
-		{ .vcode = 11,      .len = 11, .fstnnc = -1, .ed10 = 2, .ed11 = 5 },
-		{ .vcode = 77,      .len = 11, .fstnnc = -1, .ed10 = 2, .ed11 = 9 },
-		{ .vcode = 77,      .len = 11, .fstnnc = -1, .ed10 = 2, .ed11 = 9 },
-		{ .vcode = 13,      .len = 11, .fstnnc = -1, .ed10 = 1, .ed11 = 1 },
-		{ .vcode = 13,      .len = 11, .fstnnc = -1, .ed10 = 9, .ed11 = 0 },
-		{ .vcode = 2,       .len = 0,  .fstnnc = -1, .ed10 = 0, .ed11 = 0 },
-		{ .vcode = 2,       .len = 9,  .fstnnc = -1, .ed10 = 0, .ed11 = 0 },
-		{ .vcode = 3,       .len = 12, .fstnnc = -1, .ed10 = 0, .ed11 = 0 },
-		{ .vcode = 5,       .len = 11, .fstnnc = 5,  .ed10 = 0, .ed11 = 0 },
-		{ .vcode = 5,       .len = 11, .fstnnc = 10, .ed10 = 0, .ed11 = 0 },
-		{ .vcode = 3,       .len = 13, .fstnnc = -1, .ed10 = 0, .ed11 = 0 },
-		{ .vcode = 7,       .len = 11, .fstnnc = -1, .ed10 = 2, .ed11 = 7 },
-		{ .vcode = 1,       .len = 11, .fstnnc = -1, .ed10 = 0, .ed11 = 6 },
-		{ .vcode = 5,       .len = 11, .fstnnc = 0,  .ed10 = 0, .ed11 = 0 },
-		{ .vcode = 3,       .len = 12, .fstnnc = -1, .ed10 = 0, .ed11 = 0 }
+	const struct cpf_info expected[] = {
+		{ .code = 1,       .len = 11, .first_non_numeric = -1, .expected_d10 = 2, .expected_d11 = 5 },
+		{ .code = 11,      .len = 11, .first_non_numeric = -1, .expected_d10 = 2, .expected_d11 = 5 },
+		{ .code = 77,      .len = 11, .first_non_numeric = -1, .expected_d10 = 2, .expected_d11 = 9 },
+		{ .code = 77,      .len = 11, .first_non_numeric = -1, .expected_d10 = 2, .expected_d11 = 9 },
+		{ .code = 13,      .len = 11, .first_non_numeric = -1, .expected_d10 = 1, .expected_d11 = 1 },
+		{ .code = 13,      .len = 11, .first_non_numeric = -1, .expected_d10 = 9, .expected_d11 = 0 },
+		{ .code = 2,       .len = 0,  .first_non_numeric = -1, .expected_d10 = 0, .expected_d11 = 0 },
+		{ .code = 2,       .len = 9,  .first_non_numeric = -1, .expected_d10 = 0, .expected_d11 = 0 },
+		{ .code = 3,       .len = 12, .first_non_numeric = -1, .expected_d10 = 0, .expected_d11 = 0 },
+		{ .code = 5,       .len = 11, .first_non_numeric = 5,  .expected_d10 = 0, .expected_d11 = 0 },
+		{ .code = 5,       .len = 11, .first_non_numeric = 10, .expected_d10 = 0, .expected_d11 = 0 },
+		{ .code = 3,       .len = 13, .first_non_numeric = -1, .expected_d10 = 0, .expected_d11 = 0 },
+		{ .code = 7,       .len = 11, .first_non_numeric = -1, .expected_d10 = 2, .expected_d11 = 7 },
+		{ .code = 1,       .len = 11, .first_non_numeric = -1, .expected_d10 = 0, .expected_d11 = 6 },
+		{ .code = 5,       .len = 11, .first_non_numeric = 0,  .expected_d10 = 0, .expected_d11 = 0 },
+		{ .code = 3,       .len = 12, .first_non_numeric = -1, .expected_d10 = 0, .expected_d11 = 0 }
 	};
 	
 	for (total = 0; cpfs[total] != NULL; ++total) {
 		memset(&got, 0, sizeof(got));
-		valcpf(cpfs[total], &got);
-		is_green = cpf_info_equals(&got, &expecteds[total]);
+		validate_cpf(cpfs[total], &got);
+		is_green = cpf_info_equals(&got, &expected[total]);
 		if (!is_green) {
 			++fails;
-			report_fail(total, cpfs[total], &expecteds[total], &got);
+			report_fail(total, cpfs[total], &expected[total], &got);
 		}
 	}
 

@@ -116,16 +116,17 @@ int main(void)
 {
 	struct cpf_info info;
 
-	valcpf("52998224720", &info);
-	if (info.vcode % EU11 == 0)
-		printf("expected 11th digit: %d\n", info.ed11);
+	validate_cpf("52998224720", &info);
+	if (info.code % ERR_WRONG_D11 == 0)
+		printf("expected 11th digit: %d\n", info.expected_d11);
 
 	return 0;
 }
 ```
 
-The fields `ed10` and `ed11` hold the expected check digits. They are only set
-when the input is well formed: `info.len == CPFLEN && info.fstnnc == -1`.
+The fields `expected_d10` and `expected_d11` hold the expected check digits.
+They are only set when the input is well formed:
+`info.len == CPF_LEN && info.first_non_numeric == -1`.
 
 ## License
 

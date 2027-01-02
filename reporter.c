@@ -11,7 +11,7 @@ void set_verbosity(int mode)
 	verbose_mode = mode;
 }
 
-void report_unset(const char *cpfstr, struct cpf_info *info);
+void report_normal(const char *cpfstr, struct cpf_info *info);
 void report_quiet(const char *cpfstr, struct cpf_info *info);
 
 void report(const char *cpfstr, struct cpf_info *info)
@@ -20,45 +20,47 @@ void report(const char *cpfstr, struct cpf_info *info)
 
 	switch(verbose_mode) {
 	case VQUIET: report_quiet(cpfstr, info); break;
-	case VUNSET: 
+	case VNORMAL: 
 	default:
-		report_unset(cpfstr, info);	
+		report_normal(cpfstr, info);	
 		break;
 	}
 }
 
 
-void report_unset(const char *cpfstr, struct cpf_info *info)
+void report_normal(const char *cpfstr, struct cpf_info *info)
 {
-	if (info->vcode == 1) {
-		printf(mval, cpfstr);
+	if (info->code == 1) {
+		printf(msg_valid, cpfstr);
 		return;
 	}
 
-	printf(mnval, cpfstr, info->vcode);
+	printf(msg_invalid, cpfstr, info->code);
 
-	if (info->vcode % ETS == 0)
-		printf(mts, ETS, info->len, CPFLEN);
+	if (info->code % ERR_TOO_SHORT == 0)
+		printf(msg_too_short, ERR_TOO_SHORT, info->len, CPF_LEN);
 
-	if (info->vcode % ETL == 0)
-		printf(mtl, ETL, info->len, CPFLEN);
+	if (info->code % ERR_TOO_LONG == 0)
+		printf(msg_too_long, ERR_TOO_LONG, info->len, CPF_LEN);
  
-	if (info->vcode % EHNNC == 0)
-		printf(mhnnc, EHNNC, cpfstr[info->fstnnc], info->fstnnc + 1);
+	if (info->code % ERR_NON_NUMERIC == 0)
+		printf(msg_non_numeric, ERR_NON_NUMERIC,
+		       cpfstr[info->first_non_numeric],
+		       info->first_non_numeric + 1);
 
-	if (info->vcode % EU10 == 0)
-		printf(mud, EU10, 10, cpfstr[9], info->ed10);
+	if (info->code % ERR_WRONG_D10 == 0)
+		printf(msg_wrong_digit, ERR_WRONG_D10, 10, cpfstr[9], info->expected_d10);
 	
-	if (info->vcode % EU11 == 0)
-		printf(mud, EU11, 11, cpfstr[10], info->ed11);
+	if (info->code % ERR_WRONG_D11 == 0)
+		printf(msg_wrong_digit, ERR_WRONG_D11, 11, cpfstr[10], info->expected_d11);
 
-	if (info->vcode % EBL == 0)
-		printf(mbl, EBL);
+	if (info->code % ERR_BLACKLISTED == 0)
+		printf(msg_blacklisted, ERR_BLACKLISTED);
 }
 
 void report_quiet(const char *cpfstr, struct cpf_info *info)
 {
-	if (info->vcode != 1)
-		printf(mnval, cpfstr, info->vcode);
+	if (info->code != 1)
+		printf(msg_invalid, cpfstr, info->code);
 }
 

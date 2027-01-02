@@ -12,7 +12,7 @@ int main(int argc, char **argv)
 	struct cpf_info info;
 
 	if (argc < 2) {
-		fprintf(stderr, musage, argv[0], argv[0], argv[0]);
+		fprintf(stderr, msg_usage, argv[0], argv[0], argv[0]);
 		return 1;
 	}
 	
@@ -21,9 +21,9 @@ int main(int argc, char **argv)
 
 	for (i = 1; i < argc; ++i)
 		if (argv[i][0] != '-') {
-			valcpf(argv[i], &info);
+			validate_cpf(argv[i], &info);
 			report(argv[i], &info);
-			if (info.vcode != 1)
+			if (info.code != 1)
 				status = 1;
 		}
 
