@@ -57,11 +57,11 @@ int main(int argc, char **argv)
 		{ .vcode = 13,      .len = 11, .fstnnc = -1, .ed10 = 1, .ed11 = 1 },
 		{ .vcode = 13,      .len = 11, .fstnnc = -1, .ed10 = 9, .ed11 = 0 },
 		{ .vcode = 2,       .len = 0,  .fstnnc = -1, .ed10 = 0, .ed11 = 0 },
-		{ .vcode = 2,       .len = 9,  .fstnnc = -1, .ed10 = 0, .ed11 = -5 },
-		{ .vcode = 3,       .len = 12, .fstnnc = -1, .ed10 = 2, .ed11 = 5 },
+		{ .vcode = 2,       .len = 9,  .fstnnc = -1, .ed10 = 0, .ed11 = 0 },
+		{ .vcode = 3,       .len = 12, .fstnnc = -1, .ed10 = 0, .ed11 = 0 },
 		{ .vcode = 5,       .len = 11, .fstnnc = 5,  .ed10 = 0, .ed11 = 0 },
-		{ .vcode = 5 * 11,  .len = 11, .fstnnc = 10, .ed10 = 2, .ed11 = 5 },
-		{ .vcode = 3,       .len = 13, .fstnnc = -1, .ed10 = 2, .ed11 = 5 }
+		{ .vcode = 5,       .len = 11, .fstnnc = 10, .ed10 = 0, .ed11 = 0 },
+		{ .vcode = 3,       .len = 13, .fstnnc = -1, .ed10 = 0, .ed11 = 0 }
 	};
 	
 	for (total = 0; cpfs[total] != NULL; ++total) {

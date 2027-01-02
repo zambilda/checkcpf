@@ -43,7 +43,6 @@ The option, if any, must be the last argument.
 | ------ | ------------------------------------------------------------------ |
 | none   | the result for each CPF and the reasons it is invalid              |
 | `-q`   | quiet: only invalid CPFs, without the reasons                      |
-| `-v`   | verbose: also says when the check digits could not be verified     |
 
 The exit status is 0 if all the CPFs are valid and 1 otherwise, so it can be
 used in scripts:
@@ -88,6 +87,9 @@ For example:
 <sup>2</sup> Numbers with 11 equal digits, such as 11111111111, and
 01234567890. Their check digits are right, but they are not considered valid
 CPFs.
+
+<sup>3</sup> Check digits will only be calculated and checked when the source
+string is well formed (ie. a zero terminated string of 11 digits). 
 
 ## How the check digits work
 

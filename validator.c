@@ -1,6 +1,10 @@
-#include <stdio.h>
 #include <string.h>
 #include "validator.h"
+
+int is_well_formed(const struct cpf_info *info)
+{
+	return info->len == 11 && info->fstnnc == -1;
+}
 
 /*
  * setevd: sets the expected values for the 10th & 11th digits on info.
@@ -8,10 +12,6 @@
  * it is expected that
  * 	- the cpfstr has sufficient length (at least 9) - it won't be checked
  * 	- the first 9 cpfstr's chars are digits - undefined behaviour otherwise
- * information about how 10th & 11th CPF's digit validation can be found int 
- * the README.md of this program or the following wikipedia page: 
- *
- *	https://pt.wikipedia.org/wiki/Cadastro_de_Pessoas_F%C3%ADsicas
  */
 static void setevd(char *cpfstr, struct cpf_info *info)
 {
@@ -25,10 +25,6 @@ static void setevd(char *cpfstr, struct cpf_info *info)
 	info->ed11 = (info->ed11 % 11) % 10;
 }
 
-int has_expected_digits(const struct cpf_info *info)
-{
-	return (info->fstnnc == -1 && info->len >= 9) || info->fstnnc > 8;
-}
 
 void valcpf(char *cpfstr, struct cpf_info *info)
 {	
@@ -53,28 +49,8 @@ void valcpf(char *cpfstr, struct cpf_info *info)
 			break;
 		}
 
-
-	/* 
-	 * mathematics validation
-	 *
-	 * we can only make (meaningfull) mathematical digit validation
-	 * when
-	 *	- the input is long enought
-	 *	- the input has no has only numerical characters 
-	 *
-	 * expected values of the 10th and 11th digit will be calculated if
-	 * the input has sufficient length (greater or equal to 9) and these
-	 * first digits are all numeric
-	 * 
-	 * it is then meaning to set unexpected 10th & 11th digit errors even
-	 * even those digits are not numeric, as long the input has sufficient 
-	 * length for that
-	 *
-	 * the user of these funciton can know that mathematical validation
-	 * was expected by calling has_expected_digits, as none of the
-	 * variables it depends on will be further changed
- 	 */
-	if (has_expected_digits(info)) {
+	/* mathematical validation for well formed strings */
+	if (is_well_formed(info)) {
 		setevd(cpfstr, info);
 		if (info->len >= 10 && cpfstr[9] - '0' != info->ed10)
 			info->vcode *= EU10;
@@ -89,6 +65,7 @@ void valcpf(char *cpfstr, struct cpf_info *info)
 	/* blacklists CPFs in the form XXXXXXXXXXX where X is a digit */
 	for (i = 0; i < info->len && cpfstr[i] == cpfstr[0]; ++i)
 		;
+
 	if (i == CPFLEN && info->fstnnc == -1)
 		info->vcode *= EBL;
 }

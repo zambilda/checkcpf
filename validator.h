@@ -22,7 +22,6 @@ struct cpf_info
 };
 
 void valcpf(char *, struct cpf_info *);
-int  has_expected_digits(const struct cpf_info *);
 
 #endif
 

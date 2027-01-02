@@ -5,7 +5,6 @@
 
 	#define VQUIET 1
 	#define VUNSET 2
-	#define VVERBOSE 3
 
 	void report(const char *strcpf, struct cpf_info *info);
 	void set_verbosity(int mode);
