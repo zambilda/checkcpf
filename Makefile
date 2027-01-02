@@ -9,4 +9,5 @@ test:
 
 clean:
 	rm -f checkcpf
+	rm -f runner
 

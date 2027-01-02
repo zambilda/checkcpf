@@ -1,5 +1,6 @@
 # program built by make
 /checkcpf
+/runner
 
 # other compiler output
 *.o
