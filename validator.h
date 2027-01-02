@@ -22,9 +22,7 @@ struct cpf_info
 };
 
 void valcpf(char *, struct cpf_info *);
-
-/* tells whether valcpf could calculate ed10 and ed11 */
-int has_expected_digits(const struct cpf_info *);
+int  has_expected_digits(const struct cpf_info *);
 
 #endif
 

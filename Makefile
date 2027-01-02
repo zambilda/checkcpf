@@ -4,7 +4,9 @@ build:
 	cc main.c validator.c reporter.c errors.c -o checkcpf
 
 test:
-	sh tests/run.sh
+	cc ./tests/tests.c validator.c reporter.c errors.c -o runner
+	./runner
 
 clean:
 	rm -f checkcpf
+
