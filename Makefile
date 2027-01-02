@@ -11,3 +11,12 @@ clean:
 	rm -f checkcpf
 	rm -f runner
 
+PREFIX = /usr/local
+
+install: build
+	mkdir -p $(PREFIX)/bin
+	install -m 755 checkcpf $(PREFIX)/bin/
+
+uninstall:
+	rm -f $(PREFIX)/bin/checkcpf
+

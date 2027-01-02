@@ -36,6 +36,22 @@ make
 ./checkcpf CPF... [-q]
 ```
 
+## Installation
+
+If you want to, but you probably don't, you can install it on a Unix system
+with the following command:
+
+```sh
+sudo make install
+```
+
+If you make the bad decision of installing this, you can just as easily
+uninstall it:
+
+```sh
+sudo make uninstall
+```
+
 Pass one or more CPFs, digits only: `52998224725`, not `529.982.247-25`.
 The option, if any, must be the last argument.
 
