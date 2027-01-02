@@ -106,7 +106,8 @@ reported too.
 
 ## Using the validator in your code
 
-`validator.c` and `validator.h` do not depend on the other files:
+Copy `validator.c`, `validator.h`, `utils.c` and `utils.h`. They do not depend on
+the other files:
 
 ```c
 #include <stdio.h>
