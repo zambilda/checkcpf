@@ -30,22 +30,26 @@ static int cpf_info_equals(const struct cpf_info *got,
 int main(int argc, char **argv)
 {
 	size_t total;
-	int is_green, fails;
+	int is_green, fails = 0;
 	struct cpf_info got;
 
 	char *cpfs[] = {
 		"52998224725",      /* válido */
 		"52998224720",      /* wrong 11th digit (11) */
-		"52998224705",      /* wrong 10th digit (7) */
+		"52998224705",      /* wrong 10th and 11th digits (7 * 11 = 77) */
 		"52998224700",      /* wrong 10th and 11th digits (7 * 11 = 77) */
 		"11111111111",      /* blacklisted (13) */
 		"01234567890",      /* blacklisted (13) */
 		"",                 /* too short (2) */
 		"123456789",        /* too short (2) */
 		"529982247259",     /* too long (3) */
-		"52998a24725",      /* non-numeric char at position 6, ed10/ed11 not calculated */
-		"5299822472a",      /* non-numeric char at position 9, ed10/ed11 calculated */
-		"529982247259a",    /* too long (3) - non numeric char at position 12 wong be seen */
+		"52998a24725",      /* non-numeric char at position 6 (5) */
+		"5299822472a",      /* non-numeric char at position 11 (5) */
+		"529982247259a",    /* too long (3) - non numeric char at position 12 won't be seen */
+		"52998224717",      /* wrong 10th digit only (7) */
+		"70499962206",      /* valid, remainder 10 in the 10th digit */
+		"aaaaaaaaaaa",      /* repeated, but not blacklisted (5) */
+		"111111111112",     /* too long, so not blacklisted (3) */
 		NULL
 	};
 
@@ -61,7 +65,11 @@ int main(int argc, char **argv)
 		{ .vcode = 3,       .len = 12, .fstnnc = -1, .ed10 = 0, .ed11 = 0 },
 		{ .vcode = 5,       .len = 11, .fstnnc = 5,  .ed10 = 0, .ed11 = 0 },
 		{ .vcode = 5,       .len = 11, .fstnnc = 10, .ed10 = 0, .ed11 = 0 },
-		{ .vcode = 3,       .len = 13, .fstnnc = -1, .ed10 = 0, .ed11 = 0 }
+		{ .vcode = 3,       .len = 13, .fstnnc = -1, .ed10 = 0, .ed11 = 0 },
+		{ .vcode = 7,       .len = 11, .fstnnc = -1, .ed10 = 2, .ed11 = 7 },
+		{ .vcode = 1,       .len = 11, .fstnnc = -1, .ed10 = 0, .ed11 = 6 },
+		{ .vcode = 5,       .len = 11, .fstnnc = 0,  .ed10 = 0, .ed11 = 0 },
+		{ .vcode = 3,       .len = 12, .fstnnc = -1, .ed10 = 0, .ed11 = 0 }
 	};
 	
 	for (total = 0; cpfs[total] != NULL; ++total) {
