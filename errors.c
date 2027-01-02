@@ -19,6 +19,6 @@ const char msg_too_short[]   = "\t[%d] too short: length %zu, expected %d\n";
 const char msg_too_long[]    = "\t[%d] too long: length %zu, expected %d\n";
 const char msg_non_numeric[] = "\t[%d] non-numeric character '%c' at position %d\n";
 const char msg_wrong_digit[] = "\t[%d] wrong digit at position %d: '%c', expected '%d'\n";
-const char msg_blacklisted[] = "\t[%d] CPF is blocklisted\n";
+const char msg_blacklisted[] = "\t[%d] CPF is blacklisted\n";
 #endif
 
