@@ -8,12 +8,6 @@
 
 	#define LANGUAGE LANGUAGE_EN
 
-	/*
-	 *  Rejecting silly-looking CPFs is common practice in the
-	 *  industry. But the rules defining which CPFs can be issued
-	 *  by the Brazilian Federal Revenue Service (Receita Federal)
-	 *  aren't very clear.
-	 */
 	static const char *const black_list[] = {
 		"00000000000",
 		"11111111111",
