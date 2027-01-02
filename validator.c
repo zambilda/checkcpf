@@ -1,6 +1,31 @@
 #include <string.h>
 #include "validator.h"
 
+/* numbers with the right check digits that are not considered valid */
+static const char *const black_list[] = {
+	"00000000000",
+	"11111111111",
+	"22222222222",
+	"33333333333",
+	"44444444444",
+	"55555555555",
+	"66666666666",
+	"77777777777",
+	"88888888888",
+	"99999999999",
+	"01234567890",
+	NULL
+};
+
+static int is_blacklisted(const char *cpfstr)
+{
+	for (int i = 0; black_list[i] != NULL; ++i)
+		if (strcmp(cpfstr, black_list[i]) == 0)
+			return 1;
+
+	return 0;
+}
+
 static int is_well_formed(const struct cpf_info *info)
 {
 	return info->len == CPF_LEN && info->first_non_numeric == -1;
@@ -60,13 +85,6 @@ void validate_cpf(char *cpfstr, struct cpf_info *info)
 	if (cpfstr[10] - '0' != info->expected_d11)
 		info->code *= ERR_WRONG_D11;
 
-	/* blacklists 01234567890 */
-	if (strcmp(cpfstr, "01234567890") == 0)
-		info->code *= ERR_BLACKLISTED;
-
-	/* blacklists CPFs in the form XXXXXXXXXXX */
-	for (i = 0; i < CPF_LEN && cpfstr[i] == cpfstr[0]; ++i)
-		;
-	if (i == CPF_LEN)
+	if (is_blacklisted(cpfstr))
 		info->code *= ERR_BLACKLISTED;
 }

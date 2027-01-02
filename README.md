@@ -85,7 +85,7 @@ For example:
 
 <sup>2</sup> Numbers with 11 equal digits, such as 11111111111, and
 01234567890. Their check digits are right, but they are not considered valid
-CPFs.
+CPFs. To change the list, edit `black_list` in `validator.c`.
 
 <sup>3</sup> Only checked when the input is well formed, that is, a string of
 exactly 11 digits.
