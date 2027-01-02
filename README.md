@@ -105,31 +105,7 @@ The two are independent checks: d10 covers the digits 1 to 9, and d11 covers
 the digits 2 to 10 as they were given. So if d10 is wrong, d11 will usually be
 reported too.
 
-## Using the validator in your code
-
-Copy `validator.c`, `validator.h`, `utils.c` and `utils.h`. They do not depend on
-the other files:
-
-```c
-#include <stdio.h>
-#include "validator.h"
-
-int main(void)
-{
-	struct cpf_info info;
-
-	validate_cpf("52998224720", &info);
-	if (info.code % ERR_WRONG_D11 == 0)
-		printf("expected 11th digit: %d\n", info.expected_d11);
-
-	return 0;
-}
-```
-
-The fields `expected_d10` and `expected_d11` hold the expected check digits.
-They are only set when the input is well formed:
-`info.len == CPF_LEN && info.first_non_numeric == -1`.
-
 ## License
 
 [MIT](LICENSE)
+
