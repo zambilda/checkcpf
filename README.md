@@ -83,9 +83,10 @@ For example:
 
 <sup>1</sup> Only the first 11 characters are checked.
 
-<sup>2</sup> Numbers with 11 equal digits, such as 11111111111, and
-01234567890. Their check digits are right, but they are not considered valid
-CPFs. To change the list, edit `black_list` in `validator.c`.
+<sup>2</sup> Rejecting silly-looking CPFs is common practice in the
+industry. But the rules defining which CPFs can be issued
+by the Brazilian Federal Revenue Service (Receita Federal)
+aren't very clear. To change the list, edit `black_list` in `config.h`.
 
 <sup>3</sup> Only checked when the input is well formed, that is, a string of
 exactly 11 digits.
